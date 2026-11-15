@@ -32,7 +32,8 @@ export const SERVICOS = [
     descricao:
       'Tratamento da obesidade em São Paulo com acompanhamento médico, exames e bioimpedância InBody, no Paraíso. Agende sua avaliação pelo WhatsApp.',
     sobre: { '@type': 'MedicalCondition', name: 'Obesidade' },
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de tratamento da obesidade e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -45,8 +46,8 @@ export const SERVICOS = [
     descricao:
       'Acompanhamento médico com tirzepatida e semaglutida em São Paulo: indicação, ajuste de dose e cuidado com o músculo. Agende pelo WhatsApp.',
     sobre: { '@type': 'MedicalTherapy', name: 'Tratamento farmacológico da obesidade com agonistas de GLP-1 e GIP' },
-    // Revisada em 13/11/2026 (link para o post da receita de Mounjaro)
-    revisadoEm: '2026-11-13',
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de canetas emagrecedoras e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -62,7 +63,8 @@ export const SERVICOS = [
       { '@type': 'MedicalCondition', name: 'Resistência à insulina' },
       { '@type': 'MedicalCondition', name: 'Pré-diabetes' },
     ],
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de resistência à insulina e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -75,7 +77,8 @@ export const SERVICOS = [
     descricao:
       'Síndrome metabólica em São Paulo: tratamento de colesterol, triglicérides, glicose e peso no mesmo plano, no Paraíso. Agende pelo WhatsApp.',
     sobre: { '@type': 'MedicalCondition', name: 'Síndrome metabólica' },
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de síndrome metabólica e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -88,7 +91,8 @@ export const SERVICOS = [
     descricao:
       'Tratamento da gordura no fígado (esteatose) em São Paulo, com exames, alimentação e controle do peso, no Paraíso. Agende pelo WhatsApp.',
     sobre: { '@type': 'MedicalCondition', name: 'Doença hepática esteatótica associada à disfunção metabólica (MASLD)' },
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de gordura no fígado e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -104,7 +108,8 @@ export const SERVICOS = [
       { '@type': 'MedicalSignOrSymptom', name: 'Fadiga' },
       { '@type': 'MedicalCondition', name: 'Deficiência de vitaminas e minerais' },
     ],
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de cansaço e deficiência de vitaminas e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -120,8 +125,8 @@ export const SERVICOS = [
       { '@type': 'MedicalCondition', name: 'Menopausa' },
       { '@type': 'MedicalCondition', name: 'Síndrome dos ovários policísticos' },
     ],
-    // Revisada em 11/11/2026 (link para o post de endometriose)
-    revisadoEm: '2026-11-11',
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de saúde da mulher e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -134,7 +139,8 @@ export const SERVICOS = [
     descricao:
       'Acompanhamento nutrológico no lipedema em São Paulo: inflamação, composição corporal e controle do peso, no Paraíso. Agende pelo WhatsApp.',
     sobre: { '@type': 'MedicalCondition', name: 'Lipedema' },
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de nutrologia no lipedema e gostaria de agendar uma consulta com a Dra. Isabela.',
     publicada: true,
   },
@@ -147,7 +153,8 @@ export const SERVICOS = [
     descricao:
       'Preparo nutrológico para cirurgia plástica em São Paulo: exames, nutrição e plano para o pré e o pós-operatório. Agende pelo WhatsApp.',
     sobre: { '@type': 'MedicalProcedure', name: 'Preparo nutrológico pré e pós-operatório' },
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página de preparo para cirurgia plástica e gostaria de agendar uma avaliação com a Dra. Isabela.',
     publicada: true,
   },
@@ -189,7 +196,8 @@ export const SERVICOS = [
     tituloSeo: 'Dra. Isabela Bertoglio | Nutróloga em São Paulo',
     descricao:
       'Conheça a Dra. Isabela Bertoglio, nutróloga em São Paulo: formação, registros, abordagem e onde atende, no Paraíso. Agende pelo WhatsApp.',
-    revisadoEm: REVISADO_EM,
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página da Dra. Isabela no site e gostaria de agendar uma consulta.',
     publicada: true,
   },
@@ -202,8 +210,8 @@ export const SERVICOS = [
     descricao:
       'Como funciona a consulta com a nutróloga Dra. Isabela em São Paulo: avaliação, InBody, exames, plano e retornos. Agende pelo WhatsApp.',
     sobre: { '@type': 'MedicalProcedure', name: 'Consulta de nutrologia', procedureType: 'https://schema.org/NoninvasiveProcedure' },
-    // Revisada em 12/11/2026 (link para o post da consulta online)
-    revisadoEm: '2026-11-12',
+    // Revisada em 15/11/2026 (teleconsulta)
+    revisadoEm: '2026-11-15',
     mensagemWhatsapp: 'Olá! Vim pela página da consulta de nutrologia e gostaria de agendar a primeira consulta com a Dra. Isabela.',
     publicada: true,
   },

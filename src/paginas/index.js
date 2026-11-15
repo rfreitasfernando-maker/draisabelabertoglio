@@ -15,7 +15,7 @@ export const PAGINAS = [
     tituloSocial: 'Médico para emagrecer no Paraíso, São Paulo | Dra. Isabela',
     descricaoSocial:
       'Médico para emagrecer no Paraíso, perto da Av. Paulista e do HCor. Estacionamento conveniado com manobrista e bioimpedância inclusa.',
-    atualizadoEm: '2026-11-12',
+    atualizadoEm: '2026-11-15',
     imagemSocial: { src: '/emagrecimento-acompanhamento-medico-sao-paulo-og.jpg', alt: 'Dra. Isabela Bertoglio em seu consultório, ao lado do símbolo da Clínica Belvitá' },
     mensagemWhatsapp: 'Olá! Vim pela página do consultório no Paraíso e gostaria de agendar uma avaliação com a Dra. Isabela.',
     aviso:

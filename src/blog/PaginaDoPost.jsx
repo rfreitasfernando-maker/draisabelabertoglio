@@ -49,7 +49,8 @@ const PaginaDoPost = ({ post, conteudo, outros, minutosDe }) => {
                 <img src={AVATAR} alt="" width="128" height="128" className="w-12 h-12 rounded-full object-cover ring-1 ring-brand-gold-light/40" />
                 <div className="font-sans leading-snug">
                   <p className="text-sm text-brand-dark-gray">
-                    Por{' '}
+                    {/* "Revisado por" visível em qualquer tela (no desktop também aparece na coluna lateral) */}
+                    Escrito e revisado por{' '}
                     <a href="/dra-isabela-bertoglio" className="font-medium text-brand-dark hover:text-brand-gold transition-colors duration-300">
                       {DOCTOR_NAME}
                     </a>

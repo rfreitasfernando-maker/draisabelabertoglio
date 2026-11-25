@@ -54,7 +54,7 @@ const Technology = () => {
               Tecnologia na clínica
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-brand-dark leading-tight">
-              Tecnologia de ponta
+              Tecnologia de ponta{' '}
               <span className="block italic text-brand-gold">como sua aliada</span>
             </h2>
             <div className="w-12 h-px bg-brand-gold/40 mx-auto my-7 md:my-9" />

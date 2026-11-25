@@ -1,7 +1,7 @@
 // <head> das páginas do blog: título, descrição, canonical, prévia de compartilhamento e dados estruturados.
 import { DOCTOR_NAME } from '@/lib/doctor';
 import { capaDoPost, TAMANHOS_CAPA } from '@/blog/imagens';
-import { SITE_URL, NOME_DO_SITE, ID_CLINICA, ID_MEDICA, CLINICA, MEDICA, COORDENADAS, jsonLd } from '@/lib/schema';
+import { SITE_URL, NOME_DO_SITE, ID_CLINICA, ID_PESSOA, CLINICA, MEDICA, PESSOA, COORDENADAS, jsonLd } from '@/lib/schema';
 import { categoriaDoPost, caminhoDaCategoria } from '@/blog/categorias';
 
 export { SITE_URL };
@@ -70,8 +70,8 @@ export function headDoPost(post, conteudo) {
       audience: { '@type': 'MedicalAudience', audienceType: 'Pacientes' },
       about: post.tema,
       ...(post.mencoes && { mentions: post.mencoes }),
-      author: { '@id': ID_MEDICA },
-      reviewedBy: { '@id': ID_MEDICA },
+      author: { '@id': ID_PESSOA },
+      reviewedBy: { '@id': ID_PESSOA },
       publisher: { '@id': ID_CLINICA },
       primaryImageOfPage: { '@id': `${url}#capa` },
       breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -86,7 +86,7 @@ export function headDoPost(post, conteudo) {
       datePublished: post.publicadoEm,
       dateModified: post.atualizadoEm,
       inLanguage: 'pt-BR',
-      author: { '@id': ID_MEDICA },
+      author: { '@id': ID_PESSOA },
       publisher: { '@id': ID_CLINICA },
     },
     {
@@ -98,6 +98,7 @@ export function headDoPost(post, conteudo) {
       caption: post.capa.alt,
     },
     MEDICA,
+    PESSOA,
     CLINICA,
     trilha(`${url}#breadcrumb`, [
       ['Início', `${SITE_URL}/`],
@@ -158,13 +159,14 @@ export function headDaPaginaAvulsa(pagina, conteudo) {
       lastReviewed: pagina.atualizadoEm,
       audience: { '@type': 'MedicalAudience', audienceType: 'Pacientes' },
       about: { '@id': ID_CLINICA },
-      reviewedBy: { '@id': ID_MEDICA },
+      reviewedBy: { '@id': ID_PESSOA },
       publisher: { '@id': ID_CLINICA },
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}${pagina.imagemSocial.src}`, width: 1200, height: 630 },
       breadcrumb: { '@id': `${url}#breadcrumb` },
     },
     CLINICA,
     MEDICA,
+    PESSOA,
     trilha(`${url}#breadcrumb`, [
       ['Início', `${SITE_URL}/`],
       [pagina.nomeCurto, url],
@@ -227,7 +229,7 @@ export function headDoServico(servico, conteudo, itensDaTrilha, outrosServicos =
   const pagina = {
     '@type': hub ? 'CollectionPage' : servico.perfil ? 'ProfilePage' : 'MedicalWebPage',
     // Página de perfil: o assunto é a própria médica (dados completos no nó Physician abaixo).
-    ...(servico.perfil && { mainEntity: { '@id': ID_MEDICA }, about: { '@id': ID_MEDICA } }),
+    ...(servico.perfil && { mainEntity: { '@id': ID_PESSOA }, about: { '@id': ID_PESSOA } }),
     '@id': `${url}#webpage`,
     url,
     name: conteudo.h1,
@@ -236,8 +238,8 @@ export function headDoServico(servico, conteudo, itensDaTrilha, outrosServicos =
     isPartOf: { '@id': `${SITE_URL}/#site` },
     ...(servico.sobre && { about: servico.sobre }),
     ...(!hub && { audience: { '@type': 'MedicalAudience', audienceType: 'Pacientes' } }),
-    author: { '@id': ID_MEDICA },
-    reviewedBy: { '@id': ID_MEDICA },
+    author: { '@id': ID_PESSOA },
+    reviewedBy: { '@id': ID_PESSOA },
     publisher: { '@id': ID_CLINICA },
     lastReviewed: servico.revisadoEm,
     dateModified: servico.revisadoEm,
@@ -251,9 +253,11 @@ export function headDoServico(servico, conteudo, itensDaTrilha, outrosServicos =
       `${url}#breadcrumb`,
       itensDaTrilha.map(([nome, caminho], i) => [nome, i === itensDaTrilha.length - 1 ? url : `${SITE_URL}${caminho === '/' ? '/' : caminho}`]),
     ),
+    // A autora e revisora (Person): os mesmos dados em todas as páginas.
+    PESSOA,
   ];
 
-  // Página Sobre: o Physician completo (o mesmo @id e os mesmos dados da página inicial).
+  // Página Sobre: também o Physician completo (o mesmo @id e os mesmos dados da página inicial).
   if (servico.perfil) {
     grafo.push(MEDICA);
   }
@@ -310,7 +314,7 @@ export function headDoBlog(posts) {
       name: `Blog da ${DOCTOR_NAME}`,
       description: BLOG.descricao,
       inLanguage: 'pt-BR',
-      author: { '@id': ID_MEDICA },
+      author: { '@id': ID_PESSOA },
       publisher: { '@id': ID_CLINICA },
       breadcrumb: { '@id': `${URL_DO_BLOG}#breadcrumb` },
       blogPost: posts.map((post) => ({
@@ -320,10 +324,11 @@ export function headDoBlog(posts) {
         datePublished: post.publicadoEm,
         dateModified: post.atualizadoEm,
         image: `${SITE_URL}${capaDoPost(post).social}`,
-        author: { '@id': ID_MEDICA },
+        author: { '@id': ID_PESSOA },
       })),
     },
     MEDICA,
+    PESSOA,
     CLINICA,
     trilha(`${URL_DO_BLOG}#breadcrumb`, [['Início', `${SITE_URL}/`], ['Blog']]),
   ];
@@ -360,7 +365,7 @@ export function headDaCategoria(categoria, posts) {
       inLanguage: 'pt-BR',
       isPartOf: { '@id': `${URL_DO_BLOG}#blog` },
       about: categoria.nome,
-      author: { '@id': ID_MEDICA },
+      author: { '@id': ID_PESSOA },
       publisher: { '@id': ID_CLINICA },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       mainEntity: {
@@ -374,6 +379,7 @@ export function headDaCategoria(categoria, posts) {
       ['Blog', URL_DO_BLOG],
       [categoria.nome, url],
     ]),
+    PESSOA,
   ];
   return headDaPagina({
     titulo: categoria.tituloSeo,

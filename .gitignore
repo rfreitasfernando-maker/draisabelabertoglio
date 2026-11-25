@@ -13,3 +13,7 @@ site-para-upload.zip
 
 # Material de briefing (não vai para o site publicado)
 briefing/
+
+# Cópias duplicadas criadas pelo iCloud ("arquivo 2.jsx", "pasta 2")
+* [2-9]
+* [2-9].*

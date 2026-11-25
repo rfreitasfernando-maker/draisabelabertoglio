@@ -13,6 +13,9 @@ export const HOME_REVISADA_EM = '2026-11-12';
 
 export const ID_CLINICA = `${SITE_URL}/#clinica`;
 export const ID_MEDICA = `${SITE_URL}/#dra-isabela`;
+// A pessoa (autora e revisora do conteúdo). O Physician acima é o consultório (a ficha do Google), um tipo de
+// organização no schema.org; a médica como pessoa trabalha nele e na clínica (worksFor). Mesmo @id em todo o site.
+export const ID_PESSOA = `${SITE_URL}/#isabela-bertoglio`;
 
 export const DESCRICAO_DA_CLINICA =
   'Clínica no Paraíso, em São Paulo, com atendimento em Nutrologia da Dra. Isabela Bertoglio: emagrecimento com acompanhamento médico de 3 a 6 meses, bioimpedância InBody 380 e Unyque Pro para celulite, flacidez e gordura localizada.';
@@ -144,6 +147,32 @@ export const MEDICA = {
     { '@type': 'EducationalOrganization', name: 'Hospital Israelita Albert Einstein' },
   ],
   areaServed: SAO_PAULO,
+  employee: { '@id': ID_PESSOA },
+};
+
+const CRM_SP = { '@type': 'Organization', name: 'Conselho Regional de Medicina do Estado de São Paulo' };
+const registro = (nome) => ({
+  '@type': 'EducationalOccupationalCredential',
+  credentialCategory: 'Registro profissional',
+  name: nome,
+  recognizedBy: CRM_SP,
+});
+
+export const PESSOA = {
+  '@type': 'Person',
+  '@id': ID_PESSOA,
+  name: DOCTOR_NAME,
+  givenName: 'Isabela',
+  familyName: 'Bertoglio',
+  jobTitle: 'Médica Nutróloga',
+  url: `${SITE_URL}/dra-isabela-bertoglio`,
+  image: `${SITE_URL}/dra-isabela-bertoglio.jpg`,
+  worksFor: [{ '@id': ID_MEDICA }, { '@id': ID_CLINICA }],
+  identifier: MEDICA.identifier,
+  hasCredential: [registro('CRM-SP 194436'), registro('RQE 84645'), registro('RQE 86835')],
+  alumniOf: MEDICA.alumniOf,
+  knowsAbout: TEMAS,
+  sameAs: [INSTAGRAM_URL],
 };
 
 // `<` escapado: nenhum texto do grafo consegue fechar o <script> antes da hora.
@@ -173,7 +202,7 @@ export function jsonLdDaHome() {
       lastReviewed: HOME_REVISADA_EM,
       isPartOf: { '@id': `${SITE_URL}/#site` },
       about: { '@id': ID_CLINICA },
-      reviewedBy: { '@id': ID_MEDICA },
+      reviewedBy: { '@id': ID_PESSOA },
       primaryImageOfPage: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/emagrecimento-acompanhamento-medico-sao-paulo-og.jpg`,
@@ -183,6 +212,7 @@ export function jsonLdDaHome() {
     },
     CLINICA,
     MEDICA,
+    PESSOA,
     {
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
@@ -208,10 +238,11 @@ export function jsonLdDaLanding(landing) {
       inLanguage: 'pt-BR',
       isPartOf: { '@id': `${SITE_URL}/#site` },
       about: { '@id': ID_CLINICA },
-      reviewedBy: { '@id': ID_MEDICA },
+      reviewedBy: { '@id': ID_PESSOA },
     },
     CLINICA,
     MEDICA,
+    PESSOA,
     {
       '@type': 'FAQPage',
       '@id': `${url}#faq`,

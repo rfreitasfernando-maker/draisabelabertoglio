@@ -7,7 +7,7 @@ export const PHONE = '(11) 99975-8182';
 export const HOURS = 'Segunda a sexta, das 8h às 18h';
 export const ADDRESS = 'Rua Teixeira da Silva, 54, Conj. 81/82 – Bela Vista, São Paulo – SP, 04002-030';
 
-export const MAP_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1!2d-46.6462!3d-23.5689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5906f44dd911%3A0xf1add7552d7647f2!2sDra.%20Isabela%20Bertoglio!5e0!3m2!1spt-BR!2sbr';
+export const MAP_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.9882868027776!2d-46.64875032491452!3d-23.568864161867584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5906f44dd911%3A0xf1add7552d7647f2!2sDra.%20Isabela%20Bertoglio%20-%20Nutr%C3%B3loga%20%7C%20Bela%20Vista%20e%20Para%C3%ADso!5e0!3m2!1spt-BR!2sbr!4v1797437424100!5m2!1spt-BR!2sbr';
 
 // Página do consultório: como chegar, horários e estacionamento (src/paginas). Menu, rodapé e seção de localização.
 export const CONSULTORIO_PATH = '/medico-para-emagrecer-paraiso';

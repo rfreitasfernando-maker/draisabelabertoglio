@@ -48,7 +48,10 @@ const GoogleMapsEmbed = () => {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title={`Mapa: ${GOOGLE_BUSINESS_NAME}, ${CLINIC_NAME}, Rua Teixeira da Silva, 54, São Paulo`}
-            ></iframe>
+            >
+              {/* Texto reserva: só aparece em navegador sem suporte a iframe */}
+              Nutróloga em São Paulo
+            </iframe>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center sm:gap-6 mt-6">

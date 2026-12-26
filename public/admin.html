@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do blog</title>
+<style>
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --creme: #f6f1ea; --ouro: #9a7b45; --ouro-escuro: #7f6536; --escuro: #2c2824; --cinza: #5f5750; --linha: #e6dfd8; --erro: #a33a2c; --ok: #2f6b3c; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--escuro); background: var(--creme); font-size: 15px; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--linha); }
+.topo h1 { margin: 0; font: 500 22px 'Cormorant Garamond', serif; }
+.topo .sair { margin-left: auto; background: none; border: 0; color: var(--cinza); text-decoration: underline; }
+.oculto { display: none !important; }
+/* Login */
+.login { max-width: 360px; margin: 12vh auto; background: #fff; padding: 32px; border: 1px solid var(--linha); }
+.login h2 { margin: 0 0 16px; font: 500 28px 'Cormorant Garamond', serif; }
+.login input { width: 100%; padding: 12px; border: 1px solid var(--linha); margin-bottom: 12px; }
+.botao { background: var(--ouro); color: #fff; border: 0; padding: 12px 22px; font-weight: 600; letter-spacing: .04em; }
+.botao:hover { background: var(--escuro); }
+.botao:disabled { opacity: .5; cursor: wait; }
+.botao.secundario { background: #fff; color: var(--escuro); border: 1px solid var(--linha); }
+.erro { color: var(--erro); }
+/* Layout */
+.painel { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 57px); }
+.lista { border-right: 1px solid var(--linha); background: #fff; display: flex; flex-direction: column; height: calc(100vh - 57px); position: sticky; top: 57px; }
+.lista input { margin: 12px; padding: 10px 12px; border: 1px solid var(--linha); }
+.lista ul { list-style: none; margin: 0; padding: 0 0 20px; overflow-y: auto; }
+.lista li button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #f0ebe5; padding: 10px 14px; line-height: 1.35; }
+.lista li button:hover, .lista li button[aria-current="true"] { background: var(--creme); }
+.lista small { display: block; color: var(--cinza); font-size: 12px; margin-top: 2px; }
+.editor { padding: 24px 32px 120px; max-width: 980px; }
+.vazio { color: var(--cinza); margin-top: 20vh; text-align: center; }
+.campo { margin-bottom: 14px; }
+.campo label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ouro-escuro); margin-bottom: 4px; }
+.campo label span { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--cinza); }
+.campo label span.passou { color: var(--erro); font-weight: 600; }
+.campo input, .campo textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--linha); background: #fff; }
+.campo textarea { resize: vertical; min-height: 64px; }
+.data { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--linha); padding: 12px 14px; margin: 18px 0; line-height: 1.45; }
+.data input { margin-top: 3px; width: 18px; height: 18px; }
+.data small { display: block; color: var(--cinza); }
+/* Barra de ferramentas e texto */
+.ferramentas { position: sticky; top: 57px; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0; background: var(--creme); border-bottom: 1px solid var(--linha); }
+.ferramentas button { background: #fff; border: 1px solid var(--linha); padding: 6px 10px; font-size: 13px; }
+.ferramentas button:hover { border-color: var(--ouro); }
+.ferramentas .link-campo { display: flex; gap: 6px; }
+.ferramentas .link-campo input { width: 320px; padding: 6px 8px; border: 1px solid var(--ouro); }
+.texto { background: #fff; border: 1px solid var(--linha); padding: 36px 44px; margin-top: 12px; font-size: 17px; line-height: 1.75; color: #4a423c; outline: none; }
+.texto:focus { border-color: var(--ouro); }
+.texto > * + * { margin-top: 1.1em; }
+.texto h2 { font: 300 30px/1.15 'Cormorant Garamond', serif; color: var(--escuro); margin-top: 1.8em; }
+.texto h3 { font: 400 23px/1.25 'Cormorant Garamond', serif; color: var(--escuro); margin-top: 1.4em; }
+.texto a { color: var(--ouro-escuro); }
+.texto table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.texto th, .texto td { border: 1px solid var(--linha); padding: 8px; vertical-align: top; }
+.texto .post-tabela, .texto div[style*="overflow-x"] { overflow-x: auto; }
+.texto aside, .texto section.post-faq { display: block; }
+.texto .post-resumo { background: var(--creme); padding: 16px 20px; }
+.texto [data-protegido] { position: relative; background: #f3eee8; border: 1px dashed var(--ouro); padding: 26px 18px 14px; opacity: .85; user-select: none; }
+.texto [data-protegido]::before { content: attr(data-protegido); position: absolute; top: 6px; left: 10px; font: 600 11px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro-escuro); }
+.texto details { border-top: 1px solid var(--linha); padding: 8px 0; }
+.texto summary { list-style: none; cursor: text; }
+.texto summary::-webkit-details-marker { display: none; }
+.texto summary h3 { margin: 0; font-size: 21px; }
+.texto .post-faq > h2 { margin-bottom: .4em; }
+.texto ol.post-referencias { font-size: 14px; }
+/* Rodapé de ações */
+.acoes { position: fixed; bottom: 0; right: 0; left: 320px; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 12px 32px; background: #fff; border-top: 1px solid var(--linha); }
+.acoes .status { flex: 1; font-size: 14px; line-height: 1.45; }
+.status ol { margin: 4px 0 0; padding-left: 18px; }
+.status .feito { color: var(--ok); }
+.status a { color: var(--ouro-escuro); }
+@media (max-width: 860px) {
+  .painel { grid-template-columns: 1fr; }
+  .lista { position: static; height: auto; max-height: 40vh; }
+  .acoes { left: 0; flex-wrap: wrap; padding: 10px 16px; }
+  .editor { padding: 16px 16px 160px; }
+  .texto { padding: 20px 16px; }
+  .ferramentas .link-campo input { width: 180px; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Painel do blog</h1>
+  <button class="sair oculto" id="sair" type="button">Sair</button>
+</header>
+
+<form class="login" id="login">
+  <h2>Entrar</h2>
+  <input id="senha" type="password" autocomplete="current-password" placeholder="Senha do painel" required>
+  <button class="botao" type="submit">Entrar</button>
+  <p class="erro" id="erro-login"></p>
+</form>
+
+<main class="painel oculto" id="painel">
+  <nav class="lista" aria-label="Posts">
+    <input id="busca" type="search" placeholder="Buscar post…">
+    <ul id="posts"></ul>
+  </nav>
+  <section class="editor" id="editor">
+    <p class="vazio" id="vazio">Escolha um post na lista para editar.</p>
+    <div id="form" class="oculto">
+      <div class="campo"><label for="f-titulo">H1 (título na página)</label><input id="f-titulo"></div>
+      <div class="campo"><label for="f-tituloSeo">Title (Google) <span id="c-tituloSeo"></span></label><input id="f-tituloSeo"></div>
+      <div class="campo"><label for="f-descricao">Meta description (Google) <span id="c-descricao"></span></label><textarea id="f-descricao"></textarea></div>
+      <label class="data"><input type="checkbox" id="f-data"><span><strong>Mudança de conteúdo médico</strong>: atualizar a data para hoje.
+        <small>Marque só se você acrescentou ou corrigiu informação médica, seção nova ou referência nova. Correção de palavra, link, endereço, title ou meta não muda a data (regra do EDITORIAL.md). Data atual: <b id="data-atual"></b>.</small></span></label>
+
+      <div class="ferramentas" id="ferramentas">
+        <button type="button" data-cmd="p">Parágrafo</button>
+        <button type="button" data-cmd="h2">Subtítulo H2</button>
+        <button type="button" data-cmd="h3">Subtítulo H3</button>
+        <button type="button" data-cmd="bold"><b>Negrito</b></button>
+        <button type="button" data-cmd="italic"><i>Itálico</i></button>
+        <button type="button" data-cmd="ul">Lista</button>
+        <button type="button" data-cmd="link">Link</button>
+        <button type="button" data-cmd="unlink">Tirar link</button>
+        <span class="link-campo oculto" id="link-campo"><input id="link-url" placeholder="/blog/nome-do-post ou https://…"><button type="button" id="link-ok">Aplicar</button></span>
+      </div>
+      <div class="texto" id="texto" contenteditable="true" spellcheck="true"></div>
+    </div>
+  </section>
+  <div class="acoes oculto" id="acoes">
+    <div class="status" id="status"></div>
+    <a class="botao secundario" id="ver" target="_blank" rel="noopener">Ver no site</a>
+    <button class="botao" id="salvar" type="button">Atualizar</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const SITE = 'https://www.draisabelabertoglio.com.br';
+  let senha = '';
+  try { senha = sessionStorage.getItem('painel-senha') || ''; } catch (e) {}
+  let posts = [];
+  let atual = null; // { post, html, shaIndice, shaHtml }
+
+  async function api(acao, { slug, corpo } = {}) {
+    const url = `/api/admin?acao=${acao}${slug ? `&slug=${encodeURIComponent(slug)}` : ''}`;
+    const r = await fetch(url, {
+      method: corpo || acao === 'indexnow' ? 'POST' : 'GET',
+      headers: { 'x-admin-senha': senha, ...(corpo && { 'Content-Type': 'application/json' }) },
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    });
+    const j = await r.json().catch(() => ({ erro: `Erro ${r.status}` }));
+    if (!r.ok) { const e = new Error(j.erro || `Erro ${r.status}`); e.status = r.status; e.problemas = j.problemas; throw e; }
+    return j;
+  }
+
+  // ---------- Entrar ----------
+  async function entrar() {
+    try {
+      const j = await api('posts');
+      posts = j.posts;
+      try { sessionStorage.setItem('painel-senha', senha); } catch (e) {}
+      $('login').classList.add('oculto'); $('painel').classList.remove('oculto'); $('sair').classList.remove('oculto');
+      listar();
+    } catch (e) {
+      $('erro-login').textContent = e.message;
+      $('login').classList.remove('oculto');
+    }
+  }
+  $('login').addEventListener('submit', (ev) => { ev.preventDefault(); senha = $('senha').value; entrar(); });
+  $('sair').addEventListener('click', () => { try { sessionStorage.removeItem('painel-senha'); } catch (e) {} location.reload(); });
+  if (senha) entrar();
+
+  // ---------- Lista ----------
+  const fmt = (d) => d ? d.split('-').reverse().join('/') : '';
+  function listar() {
+    const q = $('busca').value.trim().toLowerCase();
+    $('posts').innerHTML = '';
+    for (const p of posts.filter((p) => !q || (p.titulo + ' ' + p.slug).toLowerCase().includes(q))) {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = p.titulo;
+      const s = document.createElement('small'); s.textContent = `/blog/${p.slug} · atualizado ${fmt(p.atualizadoEm)}`;
+      b.append(s);
+      if (atual && atual.post.slug === p.slug) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', () => abrir(p.slug));
+      li.append(b); $('posts').append(li);
+    }
+  }
+  $('busca').addEventListener('input', listar);
+
+  // ---------- Editor ----------
+  const PROTEGIDOS = [
+    ['aside.post-cta', 'Box de agendamento (não editável aqui)'],
+    ['[id^="calc"]', 'Calculadora (não editável aqui)'],
+  ];
+  function montar(html) {
+    const t = $('texto');
+    t.innerHTML = html;
+    for (const [sel, rotulo] of PROTEGIDOS) t.querySelectorAll(sel).forEach((el) => { el.setAttribute('contenteditable', 'false'); el.setAttribute('data-protegido', rotulo); });
+    t.querySelectorAll('details').forEach((d) => d.setAttribute('open', ''));
+  }
+  // Volta ao HTML do site: tira as marcas do editor e o que o navegador acrescenta.
+  function limpar() {
+    const t = $('texto').cloneNode(true);
+    t.querySelectorAll('[data-protegido]').forEach((el) => { el.removeAttribute('contenteditable'); el.removeAttribute('data-protegido'); });
+    t.querySelectorAll('details').forEach((d) => d.removeAttribute('open'));
+    t.querySelectorAll('[style=""]').forEach((el) => el.removeAttribute('style'));
+    t.querySelectorAll('b').forEach((el) => el.replaceWith(Object.assign(document.createElement('strong'), { innerHTML: el.innerHTML })));
+    t.querySelectorAll('i').forEach((el) => el.replaceWith(Object.assign(document.createElement('em'), { innerHTML: el.innerHTML })));
+    t.querySelectorAll('span:not([class])').forEach((el) => el.replaceWith(...el.childNodes));
+    t.querySelectorAll('p, h2, h3, li').forEach((el) => { if (!el.textContent.trim() && !el.querySelector('img, input')) el.remove(); });
+    t.querySelectorAll(':scope > div:not([class]):not([id]):not([style])').forEach((el) => { const p = document.createElement('p'); p.innerHTML = el.innerHTML; el.replaceWith(p); });
+    let html = t.innerHTML;
+    html = html.replace(/<br>(?=<\/(p|li|h2|h3)>)/g, '');
+    return html;
+  }
+  document.execCommand('defaultParagraphSeparator', false, 'p');
+  $('texto').addEventListener('paste', (ev) => {
+    ev.preventDefault();
+    const txt = (ev.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, txt);
+  });
+  // Clicar na pergunta da FAQ não fecha a resposta.
+  $('texto').addEventListener('click', (ev) => { if (ev.target.closest('summary')) ev.preventDefault(); });
+  // Espaço dentro da pergunta digita um espaço (sem isso o navegador abre e fecha a resposta).
+  $('texto').addEventListener('keydown', (ev) => {
+    const no = window.getSelection().anchorNode;
+    const el = no && (no.nodeType === 1 ? no : no.parentElement);
+    if (ev.key === ' ' && el && el.closest('summary')) { ev.preventDefault(); document.execCommand('insertText', false, ' '); }
+  });
+
+  let selecaoSalva = null;
+  $('ferramentas').addEventListener('mousedown', (ev) => { if (ev.target.closest('button')) ev.preventDefault(); });
+  $('ferramentas').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-cmd]'); if (!b) return;
+    const c = b.dataset.cmd;
+    if (c === 'p' || c === 'h2' || c === 'h3') document.execCommand('formatBlock', false, c);
+    else if (c === 'bold' || c === 'italic') document.execCommand(c);
+    else if (c === 'ul') document.execCommand('insertUnorderedList');
+    else if (c === 'unlink') document.execCommand('unlink');
+    else if (c === 'link') {
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) { status('Selecione o texto que vai virar link.', true); return; }
+      selecaoSalva = sel.getRangeAt(0).cloneRange();
+      $('link-campo').classList.remove('oculto'); $('link-url').value = ''; $('link-url').focus();
+    }
+  });
+  $('link-ok').addEventListener('click', aplicarLink);
+  $('link-url').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); aplicarLink(); } });
+  function aplicarLink() {
+    let url = $('link-url').value.trim();
+    $('link-campo').classList.add('oculto');
+    if (!url || !selecaoSalva) return;
+    if (url.startsWith(SITE)) url = url.slice(SITE.length) || '/';
+    if (!/^(\/|https?:\/\/)/.test(url)) { status('O link precisa começar com / (página do site) ou https://', true); return; }
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(selecaoSalva);
+    document.execCommand('createLink', false, url);
+    if (/^https?:\/\//.test(url)) $('texto').querySelectorAll(`a[href="${CSS.escape(url)}"]`).forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+  }
+
+  function contador(id, max) {
+    const n = $('f-' + id).value.length, s = $('c-' + id);
+    s.textContent = `${n}/${max}`; s.classList.toggle('passou', n > max);
+  }
+  $('f-tituloSeo').addEventListener('input', () => contador('tituloSeo', 60));
+  $('f-descricao').addEventListener('input', () => contador('descricao', 155));
+
+  async function abrir(slug) {
+    if (atual && mudou() && !confirmarSaida()) return;
+    status('Abrindo…');
+    try {
+      const j = await api('post', { slug });
+      atual = j;
+      $('f-titulo').value = j.post.titulo; $('f-tituloSeo').value = j.post.tituloSeo; $('f-descricao').value = j.post.descricao;
+      $('f-data').checked = false; $('data-atual').textContent = fmt(j.post.atualizadoEm);
+      contador('tituloSeo', 60); contador('descricao', 155);
+      montar(j.html);
+      atual.base = { html: limpar(), titulo: j.post.titulo, tituloSeo: j.post.tituloSeo, descricao: j.post.descricao };
+      $('vazio').classList.add('oculto'); $('form').classList.remove('oculto'); $('acoes').classList.remove('oculto');
+      $('ver').href = `${SITE}/blog/${slug}`;
+      status('');
+      listar();
+      window.scrollTo(0, 0);
+    } catch (e) { status(e.message, true); }
+  }
+  const mudou = () => atual && atual.base && (limpar() !== atual.base.html || $('f-titulo').value !== atual.base.titulo || $('f-tituloSeo').value !== atual.base.tituloSeo || $('f-descricao').value !== atual.base.descricao || $('f-data').checked);
+  // Aviso simples na tela em vez de janela do navegador.
+  let avisouSaida = false;
+  function confirmarSaida() {
+    if (avisouSaida) { avisouSaida = false; return true; }
+    avisouSaida = true; status('Há alterações não salvas neste post. Clique de novo no outro post para descartá-las, ou em Atualizar para salvar.', true);
+    return false;
+  }
+  window.addEventListener('beforeunload', (ev) => { if (mudou()) { ev.preventDefault(); ev.returnValue = ''; } });
+
+  function status(msg, erro) { $('status').innerHTML = ''; const p = document.createElement('div'); p.textContent = msg; if (erro) p.className = 'erro'; $('status').append(p); }
+
+  // Primeiro trecho de texto que mudou: é por ele que se reconhece a página nova no ar.
+  function trechoNovo(antes, depois) {
+    const txt = (h) => { const d = document.createElement('div'); d.innerHTML = h; return [...d.querySelectorAll('p, li, h2, h3, td')].map((e) => e.textContent.replace(/\s+/g, ' ').trim()).filter((s) => s.length > 20); };
+    const velhos = new Set(txt(antes));
+    const novo = txt(depois).find((s) => !velhos.has(s));
+    return novo ? novo.slice(0, 50) : null;
+  }
+
+  $('salvar').addEventListener('click', async () => {
+    if (!atual) return;
+    if (!mudou()) { status('Nada mudou neste post.'); return; }
+    const html = limpar();
+    const titulo = $('f-titulo').value.trim(), tituloSeo = $('f-tituloSeo').value.trim(), descricao = $('f-descricao').value.trim();
+    const slug = atual.post.slug;
+    const marcador = trechoNovo(atual.base.html, html);
+    $('salvar').disabled = true;
+    const etapas = document.createElement('ol');
+    const etapa = (t) => { const li = document.createElement('li'); li.textContent = t; etapas.append(li); return li; };
+    $('status').innerHTML = ''; $('status').append(etapas);
+    const e1 = etapa('Salvando…');
+    try {
+      const r = await api('salvar', { corpo: { slug, html, titulo, tituloSeo, descricao, mudancaDeConteudo: $('f-data').checked, shaIndice: atual.shaIndice, shaHtml: atual.shaHtml } });
+      if (r.nadaMudou) { e1.textContent = 'Nada mudou neste post.'; $('salvar').disabled = false; return; }
+      e1.textContent = `Salvo (${r.mudou.join(', ')}). Data de atualização: ${fmt(r.data)}.`; e1.className = 'feito';
+      const p = posts.find((x) => x.slug === slug); if (p) { p.titulo = titulo; p.atualizadoEm = r.data; }
+      atual.base = { html, titulo, tituloSeo, descricao };
+      $('f-data').checked = false; $('data-atual').textContent = fmt(r.data);
+      // Recarrega os sha para a próxima edição.
+      const novo = await api('post', { slug }); atual.shaIndice = novo.shaIndice; atual.shaHtml = novo.shaHtml;
+      listar();
+      const e2 = etapa('Publicando no site (cerca de 1 a 2 minutos)…');
+      const noAr = await esperarNoAr(slug, marcador, tituloSeo);
+      if (!noAr) { e2.textContent = 'O site ainda não mostrou a versão nova. Confira em alguns minutos pelo botão "Ver no site".'; e2.className = 'erro'; $('salvar').disabled = false; return; }
+      e2.textContent = 'No ar.'; e2.className = 'feito';
+      const e3 = etapa('Avisando o Bing…');
+      const ix = await api('indexnow', { slug }).catch(() => ({ ok: false }));
+      e3.textContent = ix.ok ? 'Bing avisado.' : 'Não foi possível avisar o Bing agora (não impede nada).'; e3.className = ix.ok ? 'feito' : '';
+      const e4 = etapa('');
+      const url = `${SITE}/blog/${slug}`;
+      e4.append('Para o Google: abra o ', Object.assign(document.createElement('a'), { href: 'https://search.google.com/search-console?resource_id=sc-domain%3Adraisabelabertoglio.com.br', target: '_blank', rel: 'noopener', textContent: 'Search Console' }), ', cole o endereço no topo e clique em "Solicitar indexação". ');
+      const copiar = Object.assign(document.createElement('button'), { type: 'button', className: 'botao secundario', textContent: 'Copiar endereço' });
+      copiar.style.padding = '4px 10px';
+      copiar.addEventListener('click', () => navigator.clipboard.writeText(url).then(() => { copiar.textContent = 'Copiado'; }));
+      e4.append(copiar);
+    } catch (e) {
+      e1.textContent = e.message + (e.problemas ? ' ' + e.problemas.join('; ') + '.' : ''); e1.className = 'erro';
+    }
+    $('salvar').disabled = false;
+  });
+
+  async function esperarNoAr(slug, marcador, tituloSeo) {
+    const normal = (s) => s.replace(/\s+/g, ' ');
+    for (let i = 0; i < 30; i++) {
+      await new Promise((r) => setTimeout(r, 10000));
+      try {
+        const h = await fetch(`/blog/${slug}?v=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text());
+        const d = new DOMParser().parseFromString(h, 'text/html');
+        const okTitulo = d.title === tituloSeo;
+        const okTexto = !marcador || normal(d.body.textContent).includes(marcador);
+        if (okTitulo && okTexto) return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+})();
+</script>
+</body>
+</html>

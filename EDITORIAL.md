@@ -47,3 +47,17 @@ A data de publicação (`publicadoEm`) nunca muda.
 ## Endereço
 
 O endereço é sempre igual ao da ficha do Google: Rua Teixeira da Silva, 54, conj. 81/82, Bela Vista, São Paulo – SP, 04002-030. Referências de proximidade ("perto do metrô Paraíso") podem ficar.
+
+## Painel de edição (/admin)
+
+Em https://www.draisabelabertoglio.com.br/admin dá para editar o texto, o H1, o title e a meta description dos posts. O botão **Atualizar** faz o seguinte:
+- grava a mudança no GitHub, num único commit "Painel: /blog/…";
+- espera a Vercel republicar o post;
+- avisa o Bing.
+
+O pedido de indexação no Google continua sendo feito à mão, no Search Console.
+
+- A data de atualização só muda quando a caixa "Mudança de conteúdo médico" é marcada, seguindo a regra acima.
+- Os boxes de agendamento e a calculadora do IMC não são editáveis pelo painel.
+- O painel não salva se uma pergunta da FAQ sumir, se uma pergunta não terminar com "?" ou se o texto ganhar script.
+- O painel precisa de duas variáveis na Vercel: `ADMIN_SENHA` e `GITHUB_TOKEN`. O token é um fine-grained token do GitHub, só deste repositório, com permissão Contents: Read and write.

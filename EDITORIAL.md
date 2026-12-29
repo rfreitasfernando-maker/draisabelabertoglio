@@ -61,3 +61,5 @@ O pedido de indexação no Google continua sendo feito à mão, no Search Consol
 - Os boxes de agendamento e a calculadora do IMC não são editáveis pelo painel.
 - O painel não salva se uma pergunta da FAQ sumir, se uma pergunta não terminar com "?" ou se o texto ganhar script.
 - O painel precisa de duas variáveis na Vercel: `ADMIN_SENHA` e `GITHUB_TOKEN`. O token é um fine-grained token do GitHub, só deste repositório, com permissão Contents: Read and write.
+- Estrela (★) na lista do painel: marca os posts já revisados. Todo post salvo pelo painel ganha a estrela e o registro "Editado no painel em …". A estrela também pode ser ligada ou desligada à mão. Isso fica só em `painel/marcas.json`, que não vai para o site e não muda a data do post. Um commit que só muda esse arquivo não republica o site (`ignoreCommand` no vercel.json).
+- O painel grava direto no `main`. Antes de editar o repositório no computador, faça `git pull`.

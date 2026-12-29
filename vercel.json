@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)painel'",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [

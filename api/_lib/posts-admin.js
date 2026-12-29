@@ -51,6 +51,15 @@ export function hojeEmSaoPaulo() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 }
 
+/** Data e hora em São Paulo, "2026-12-29 14:05" (registro interno do painel). */
+export function agoraEmSaoPaulo() {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]),
+  );
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+
 /**
  * Confere o HTML do post antes de gravar. Devolve a lista de problemas (vazia = pode gravar).
  * `original` é o HTML de antes, para comparar o que não pode sumir.

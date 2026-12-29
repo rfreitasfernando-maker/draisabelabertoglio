@@ -29,9 +29,19 @@ button { cursor: pointer; }
 /* Layout */
 .painel { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 57px); }
 .lista { border-right: 1px solid var(--linha); background: #fff; display: flex; flex-direction: column; height: calc(100vh - 57px); position: sticky; top: 57px; }
-.lista input { margin: 12px; padding: 10px 12px; border: 1px solid var(--linha); }
+.lista input { margin: 12px 12px 6px; padding: 10px 12px; border: 1px solid var(--linha); }
+.filtro { display: flex; gap: 4px; margin: 0 12px 8px; }
+.filtro button { flex: 1; background: #fff; border: 1px solid var(--linha); padding: 5px 4px; font-size: 12px; color: var(--cinza); }
+.filtro button[aria-pressed="true"] { border-color: var(--ouro); color: var(--escuro); background: var(--creme); font-weight: 600; }
+.contagem { margin: 0 14px 6px; font-size: 12px; color: var(--cinza); }
+.lista li { display: flex; border-bottom: 1px solid #f0ebe5; }
+.lista li button.estrela { flex: 0 0 38px; width: 38px; border: 0; padding: 10px 0 0; font-size: 19px; line-height: 1; color: #cfc4b6; align-self: stretch; text-align: center; }
+.lista li button.estrela[aria-pressed="true"] { color: var(--ouro); }
+.lista li button.estrela:hover { color: var(--ouro-escuro); }
+.lista li button.estrela:disabled { opacity: .4; cursor: wait; }
+.lista small.painel-data { color: var(--ouro-escuro); }
 .lista ul { list-style: none; margin: 0; padding: 0 0 20px; overflow-y: auto; }
-.lista li button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #f0ebe5; padding: 10px 14px; line-height: 1.35; }
+.lista li button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 14px 10px 0; line-height: 1.35; }
 .lista li button:hover, .lista li button[aria-current="true"] { background: var(--creme); }
 .lista small { display: block; color: var(--cinza); font-size: 12px; margin-top: 2px; }
 .editor { padding: 24px 32px 120px; max-width: 980px; }
@@ -102,6 +112,12 @@ button { cursor: pointer; }
 <main class="painel oculto" id="painel">
   <nav class="lista" aria-label="Posts">
     <input id="busca" type="search" placeholder="Buscar post…">
+    <div class="filtro" id="filtro" role="group" aria-label="Filtrar">
+      <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-f="marcados" aria-pressed="false">★ Marcados</button>
+      <button type="button" data-f="faltam" aria-pressed="false">Sem estrela</button>
+    </div>
+    <p class="contagem" id="contagem"></p>
     <ul id="posts"></ul>
   </nav>
   <section class="editor" id="editor">
@@ -174,22 +190,54 @@ button { cursor: pointer; }
 
   // ---------- Lista ----------
   const fmt = (d) => d ? d.split('-').reverse().join('/') : '';
+  // "2026-12-29 14:05" → "29/12/2026 14:05"
+  const fmtHora = (d) => d ? `${fmt(d.slice(0, 10))} ${d.slice(11)}` : '';
+  let filtro = 'todos';
   function listar() {
     const q = $('busca').value.trim().toLowerCase();
+    const marcados = posts.filter((p) => p.marcado).length;
+    $('contagem').textContent = `★ ${marcados} de ${posts.length} posts marcados`;
     $('posts').innerHTML = '';
-    for (const p of posts.filter((p) => !q || (p.titulo + ' ' + p.slug).toLowerCase().includes(q))) {
+    const visiveis = posts
+      .filter((p) => !q || (p.titulo + ' ' + p.slug).toLowerCase().includes(q))
+      .filter((p) => filtro === 'todos' || (filtro === 'marcados' ? p.marcado : !p.marcado));
+    for (const p of visiveis) {
       const li = document.createElement('li');
+      const estrela = document.createElement('button');
+      estrela.type = 'button'; estrela.className = 'estrela';
+      estrela.textContent = p.marcado ? '★' : '☆';
+      estrela.setAttribute('aria-pressed', String(p.marcado));
+      estrela.title = p.marcado ? 'Tirar a estrela' : 'Marcar com estrela';
+      estrela.addEventListener('click', () => marcar(p, estrela));
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = p.titulo;
-      const s = document.createElement('small'); s.textContent = `/blog/${p.slug} · atualizado ${fmt(p.atualizadoEm)}`;
+      const s = document.createElement('small'); s.textContent = `/blog/${p.slug} · data no site ${fmt(p.atualizadoEm)}`;
       b.append(s);
+      if (p.editadoEm) { const e = document.createElement('small'); e.className = 'painel-data'; e.textContent = `Editado no painel em ${fmtHora(p.editadoEm)}`; b.append(e); }
       if (atual && atual.post.slug === p.slug) b.setAttribute('aria-current', 'true');
       b.addEventListener('click', () => abrir(p.slug));
-      li.append(b); $('posts').append(li);
+      li.append(estrela, b); $('posts').append(li);
     }
+    if (!visiveis.length) { const li = document.createElement('li'); li.innerHTML = '<small style="padding:12px 14px">Nenhum post aqui.</small>'; $('posts').append(li); }
   }
   $('busca').addEventListener('input', listar);
+  $('filtro').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-f]'); if (!b) return;
+    filtro = b.dataset.f;
+    $('filtro').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    listar();
+  });
+  // A estrela só existe no painel: não muda nada no site nem a data do post.
+  async function marcar(p, botao) {
+    botao.disabled = true;
+    try {
+      await api('marcar', { corpo: { slug: p.slug, marcado: !p.marcado } });
+      p.marcado = !p.marcado;
+      listar();
+    } catch (e) { botao.disabled = false; alertaLista(e.message); }
+  }
+  function alertaLista(msg) { $('contagem').textContent = msg; $('contagem').className = 'contagem erro'; setTimeout(() => { $('contagem').className = 'contagem'; listar(); }, 5000); }
 
   // ---------- Editor ----------
   const PROTEGIDOS = [
@@ -321,8 +369,8 @@ button { cursor: pointer; }
     try {
       const r = await api('salvar', { corpo: { slug, html, titulo, tituloSeo, descricao, mudancaDeConteudo: $('f-data').checked, shaIndice: atual.shaIndice, shaHtml: atual.shaHtml } });
       if (r.nadaMudou) { e1.textContent = 'Nada mudou neste post.'; $('salvar').disabled = false; return; }
-      e1.textContent = `Salvo (${r.mudou.join(', ')}). Data de atualização: ${fmt(r.data)}.`; e1.className = 'feito';
-      const p = posts.find((x) => x.slug === slug); if (p) { p.titulo = titulo; p.atualizadoEm = r.data; }
+      e1.textContent = `Salvo (${r.mudou.join(', ')}). Data no site: ${fmt(r.data)}. Post marcado com ★.`; e1.className = 'feito';
+      const p = posts.find((x) => x.slug === slug); if (p) { p.titulo = titulo; p.atualizadoEm = r.data; p.marcado = true; p.editadoEm = r.editadoEm; }
       atual.base = { html, titulo, tituloSeo, descricao };
       $('f-data').checked = false; $('data-atual').textContent = fmt(r.data);
       // Recarrega os sha para a próxima edição.

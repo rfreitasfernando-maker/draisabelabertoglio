@@ -9,14 +9,19 @@
 //   GET  /api/admin?acao=post&slug=…      campos e HTML de um post
 //   POST /api/admin?acao=salvar           grava (um commit com o HTML e o index.js)
 //   POST /api/admin?acao=indexnow&slug=…  avisa o Bing depois que a página nova estiver no ar
+//   POST /api/admin?acao=marcar           liga/desliga a estrela de um post (só no painel)
+//
+// painel/marcas.json guarda, por post, a estrela e quando foi editado pelo painel. É interno: não vai para o
+// site, e um commit que só muda esse arquivo não republica o site (ignoreCommand no vercel.json).
 import crypto from 'node:crypto';
-import { listarPosts, lerPost, trocarCampo, conferirHtml, hojeEmSaoPaulo } from './_lib/posts-admin.js';
+import { listarPosts, lerPost, trocarCampo, conferirHtml, hojeEmSaoPaulo, agoraEmSaoPaulo } from './_lib/posts-admin.js';
 
 const REPO = 'rfreitasfernando-maker/draisabelabertoglio';
 const RAMO = 'main';
 const SITE = 'https://www.draisabelabertoglio.com.br';
 const INDEXNOW_CHAVE = '97bbe9398e440ba7a2c91875126bce6e';
 const INDICE = 'src/blog/posts/index.js';
+const MARCAS = 'painel/marcas.json';
 const caminhoDoPost = (slug) => `src/blog/posts/${slug}.html`;
 
 const gh = async (caminho, opcoes = {}) => {
@@ -53,6 +58,37 @@ function senhaCerta(req) {
   return crypto.timingSafeEqual(a, b);
 }
 
+async function lerMarcas() {
+  try {
+    const { texto } = await lerArquivo(MARCAS);
+    return JSON.parse(texto);
+  } catch (e) {
+    if (e.status === 404) return {};
+    throw e;
+  }
+}
+const textoDasMarcas = (m) =>
+  JSON.stringify(Object.fromEntries(Object.keys(m).sort().map((k) => [k, m[k]])), null, 2) + '\n';
+
+/** Um commit só, com os arquivos alterados, direto no ramo principal. */
+async function commitar(arquivos, mensagem) {
+  const ref = await gh(`/git/ref/heads/${RAMO}`);
+  const commitAtual = await gh(`/git/commits/${ref.object.sha}`);
+  const arvore = await gh('/git/trees', {
+    method: 'POST',
+    body: JSON.stringify({
+      base_tree: commitAtual.tree.sha,
+      tree: arquivos.map((a) => ({ path: a.path, mode: '100644', type: 'blob', content: a.content })),
+    }),
+  });
+  const commit = await gh('/git/commits', {
+    method: 'POST',
+    body: JSON.stringify({ message: mensagem, tree: arvore.sha, parents: [ref.object.sha] }),
+  });
+  await gh(`/git/refs/heads/${RAMO}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
+  return commit.sha;
+}
+
 const slugValido = (s) => /^[a-z0-9-]{2,120}$/.test(s || '');
 
 export default async function handler(req, res) {
@@ -69,9 +105,13 @@ export default async function handler(req, res) {
   const acao = req.query.acao;
   try {
     if (req.method === 'GET' && acao === 'posts') {
-      const { texto } = await lerArquivo(INDICE);
+      const [{ texto }, marcas] = await Promise.all([lerArquivo(INDICE), lerMarcas()]);
       const posts = listarPosts(texto)
-        .map(({ slug, titulo, atualizadoEm, publicadoEm }) => ({ slug, titulo, atualizadoEm, publicadoEm }))
+        .map(({ slug, titulo, atualizadoEm, publicadoEm }) => ({
+          slug, titulo, atualizadoEm, publicadoEm,
+          marcado: !!marcas[slug]?.marcado,
+          editadoEm: marcas[slug]?.editadoEm || null,
+        }))
         .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
       return res.status(200).json({ posts });
     }
@@ -137,26 +177,24 @@ export default async function handler(req, res) {
         arquivos.push({ path: INDICE, content: novoIndice });
       }
 
-      // Um commit só com os arquivos alterados.
-      const ref = await gh(`/git/ref/heads/${RAMO}`);
-      const commitAtual = await gh(`/git/commits/${ref.object.sha}`);
-      const arvore = await gh('/git/trees', {
-        method: 'POST',
-        body: JSON.stringify({
-          base_tree: commitAtual.tree.sha,
-          tree: arquivos.map((a) => ({ path: a.path, mode: '100644', type: 'blob', content: a.content })),
-        }),
-      });
-      const commit = await gh('/git/commits', {
-        method: 'POST',
-        body: JSON.stringify({
-          message: `Painel: /blog/${slug} (${mudou.join(', ')})`,
-          tree: arvore.sha,
-          parents: [ref.object.sha],
-        }),
-      });
-      await gh(`/git/refs/heads/${RAMO}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
-      return res.status(200).json({ ok: true, commit: commit.sha.slice(0, 7), mudou, data: mudou.includes('data') ? hoje : antes.atualizadoEm });
+      // Post salvo pelo painel ganha a estrela e o registro interno de quando foi editado.
+      const marcas = await lerMarcas();
+      const editadoEm = agoraEmSaoPaulo();
+      marcas[slug] = { ...marcas[slug], marcado: true, editadoEm };
+      arquivos.push({ path: MARCAS, content: textoDasMarcas(marcas) });
+
+      const sha = await commitar(arquivos, `Painel: /blog/${slug} (${mudou.join(', ')})`);
+      return res.status(200).json({ ok: true, commit: sha.slice(0, 7), mudou, data: mudou.includes('data') ? hoje : antes.atualizadoEm, editadoEm });
+    }
+
+    if (req.method === 'POST' && acao === 'marcar') {
+      const { slug, marcado } = req.body || {};
+      if (!slugValido(slug) || typeof marcado !== 'boolean') return res.status(400).json({ erro: 'Dados inválidos.' });
+      const marcas = await lerMarcas();
+      if (!!marcas[slug]?.marcado === marcado) return res.status(200).json({ ok: true });
+      marcas[slug] = { ...marcas[slug], marcado };
+      await commitar([{ path: MARCAS, content: textoDasMarcas(marcas) }], `Painel (marcas): /blog/${slug} ${marcado ? 'marcado' : 'desmarcado'}`);
+      return res.status(200).json({ ok: true });
     }
 
     if (req.method === 'POST' && acao === 'indexnow') {

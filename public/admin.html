@@ -26,26 +26,47 @@ button { cursor: pointer; }
 .botao:disabled { opacity: .5; cursor: wait; }
 .botao.secundario { background: #fff; color: var(--escuro); border: 1px solid var(--linha); }
 .erro { color: var(--erro); }
-/* Layout */
-.painel { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 57px); }
-.lista { border-right: 1px solid var(--linha); background: #fff; display: flex; flex-direction: column; height: calc(100vh - 57px); position: sticky; top: 57px; }
-.lista input { margin: 12px 12px 6px; padding: 10px 12px; border: 1px solid var(--linha); }
-.filtro { display: flex; gap: 4px; margin: 0 12px 8px; }
-.filtro button { flex: 1; background: #fff; border: 1px solid var(--linha); padding: 5px 4px; font-size: 12px; color: var(--cinza); }
-.filtro button[aria-pressed="true"] { border-color: var(--ouro); color: var(--escuro); background: var(--creme); font-weight: 600; }
-.contagem { margin: 0 14px 6px; font-size: 12px; color: var(--cinza); }
-.lista li { display: flex; border-bottom: 1px solid #f0ebe5; }
-.lista li button.estrela { flex: 0 0 38px; width: 38px; border: 0; padding: 10px 0 0; font-size: 19px; line-height: 1; color: #cfc4b6; align-self: stretch; text-align: center; }
-.lista li button.estrela[aria-pressed="true"] { color: var(--ouro); }
-.lista li button.estrela:hover { color: var(--ouro-escuro); }
-.lista li button.estrela:disabled { opacity: .4; cursor: wait; }
-.lista small.painel-data { color: var(--ouro-escuro); }
-.lista ul { list-style: none; margin: 0; padding: 0 0 20px; overflow-y: auto; }
-.lista li button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 14px 10px 0; line-height: 1.35; }
-.lista li button:hover, .lista li button[aria-current="true"] { background: var(--creme); }
-.lista small { display: block; color: var(--cinza); font-size: 12px; margin-top: 2px; }
-.editor { padding: 24px 32px 120px; max-width: 980px; }
-.vazio { color: var(--cinza); margin-top: 20vh; text-align: center; }
+/* Lista de posts (como a tela "Posts" do WordPress) */
+.tela-lista { max-width: 1200px; margin: 0 auto; padding: 24px 28px 60px; }
+.tela-lista h2 { margin: 0 0 12px; font: 500 30px 'Cormorant Garamond', serif; }
+.subsub { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; margin: 0 0 12px; padding: 0; font-size: 14px; color: var(--cinza); }
+.subsub li + li::before { content: '|'; margin: 0 8px; color: #c9bfb3; }
+.subsub button { background: none; border: 0; padding: 0; color: var(--ouro-escuro); }
+.subsub button[aria-pressed="true"] { color: var(--escuro); font-weight: 700; }
+.subsub b { font-weight: 400; color: var(--cinza); }
+.lista-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.lista-filtros select, .lista-filtros input { padding: 8px 10px; border: 1px solid var(--linha); background: #fff; }
+.lista-filtros input { margin-left: auto; width: 280px; }
+.contagem { margin: 0 0 8px; font-size: 13px; color: var(--cinza); }
+.tabela { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--linha); font-size: 14px; }
+.tabela th { text-align: left; font-weight: 600; padding: 10px 10px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.tabela th button { background: none; border: 0; padding: 0; font-weight: 600; color: var(--escuro); }
+.tabela th button[data-seta]::after { content: attr(data-seta); margin-left: 4px; color: var(--ouro); }
+.tabela td { padding: 10px; border-top: 1px solid #f0ebe5; vertical-align: top; line-height: 1.4; }
+.tabela tbody tr:nth-child(odd) { background: #fcfaf7; }
+.tabela tbody tr:hover { background: #f8f3ec; }
+.tabela tr.ultimo { box-shadow: inset 3px 0 0 var(--ouro); }
+.tabela .c-estrela { width: 40px; text-align: center; padding-left: 4px; padding-right: 0; }
+.tabela .c-data { white-space: nowrap; color: var(--cinza); width: 1%; }
+.tabela .c-cat { color: var(--cinza); width: 190px; }
+.titulo-link { font-weight: 600; color: var(--escuro); text-decoration: none; font-size: 15px; }
+.titulo-link:hover { color: var(--ouro-escuro); }
+.acoes-linha { font-size: 13px; margin-top: 3px; color: #c9bfb3; }
+.acoes-linha a { color: var(--ouro-escuro); text-decoration: none; }
+.acoes-linha a:hover { text-decoration: underline; }
+.acoes-linha .slug { color: var(--cinza); margin-left: 6px; }
+.editado { color: var(--ouro-escuro); }
+button.estrela { background: none; border: 0; padding: 0 4px; font-size: 20px; line-height: 1; color: #cfc4b6; }
+button.estrela[aria-pressed="true"] { color: var(--ouro); }
+button.estrela:hover { color: var(--ouro-escuro); }
+button.estrela:disabled { opacity: .4; cursor: wait; }
+/* Editor */
+.editor { padding: 20px 32px 140px; max-width: 980px; margin: 0 auto; }
+.editor-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
+.editor-topo .voltar { background: #fff; border: 1px solid var(--linha); padding: 7px 12px; font-size: 14px; }
+.editor-topo .voltar:hover { border-color: var(--ouro); }
+.editor-topo .info { font-size: 13px; color: var(--cinza); }
+.editor-topo label { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--cinza); margin-left: auto; }
 .campo { margin-bottom: 14px; }
 .campo label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ouro-escuro); margin-bottom: 4px; }
 .campo label span { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--cinza); }
@@ -81,15 +102,23 @@ button { cursor: pointer; }
 .texto .post-faq > h2 { margin-bottom: .4em; }
 .texto ol.post-referencias { font-size: 14px; }
 /* Rodapé de ações */
-.acoes { position: fixed; bottom: 0; right: 0; left: 320px; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 12px 32px; background: #fff; border-top: 1px solid var(--linha); }
+.acoes { position: fixed; bottom: 0; right: 0; left: 0; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 12px 32px; background: #fff; border-top: 1px solid var(--linha); }
 .acoes .status { flex: 1; font-size: 14px; line-height: 1.45; }
 .status ol { margin: 4px 0 0; padding-left: 18px; }
 .status .feito { color: var(--ok); }
 .status a { color: var(--ouro-escuro); }
-@media (max-width: 860px) {
-  .painel { grid-template-columns: 1fr; }
-  .lista { position: static; height: auto; max-height: 40vh; }
-  .acoes { left: 0; flex-wrap: wrap; padding: 10px 16px; }
+@media (max-width: 760px) {
+  .tela-lista { padding: 16px 12px 40px; }
+  .lista-filtros input { margin-left: 0; width: 100%; }
+  .tabela thead { display: none; }
+  .tabela, .tabela tbody { display: block; }
+  .tabela tr { display: grid; grid-template-columns: 36px 1fr; padding: 8px 0; border-top: 1px solid #f0ebe5; }
+  .tabela td { display: block; border: 0; padding: 2px 8px; }
+  .tabela td.c-estrela { grid-row: span 5; padding-top: 4px; }
+  .tabela td.c-cat, .tabela td.c-data { width: auto; font-size: 13px; }
+  .tabela td.c-data:empty { display: none; }
+  .tabela td[data-rotulo]::before { content: attr(data-rotulo) ': '; color: #a39a90; }
+  .acoes { flex-wrap: wrap; padding: 10px 16px; }
   .editor { padding: 16px 16px 160px; }
   .texto { padding: 20px 16px; }
   .ferramentas .link-campo input { width: 180px; }
@@ -109,20 +138,34 @@ button { cursor: pointer; }
   <p class="erro" id="erro-login"></p>
 </form>
 
-<main class="painel oculto" id="painel">
-  <nav class="lista" aria-label="Posts">
-    <input id="busca" type="search" placeholder="Buscar post…">
-    <div class="filtro" id="filtro" role="group" aria-label="Filtrar">
-      <button type="button" data-f="todos" aria-pressed="true">Todos</button>
-      <button type="button" data-f="marcados" aria-pressed="false">★ Marcados</button>
-      <button type="button" data-f="faltam" aria-pressed="false">Sem estrela</button>
+<main class="oculto" id="painel">
+  <section class="tela-lista" id="tela-lista">
+    <h2>Posts</h2>
+    <ul class="subsub" id="filtro"></ul>
+    <div class="lista-filtros">
+      <select id="cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+      <input id="busca" type="search" placeholder="Buscar post…" aria-label="Buscar post">
     </div>
     <p class="contagem" id="contagem"></p>
-    <ul id="posts"></ul>
-  </nav>
-  <section class="editor" id="editor">
-    <p class="vazio" id="vazio">Escolha um post na lista para editar.</p>
-    <div id="form" class="oculto">
+    <table class="tabela">
+      <thead><tr>
+        <th class="c-estrela" title="Estrela: posts já revisados">★</th>
+        <th><button type="button" data-ordem="titulo">Título</button></th>
+        <th>Categoria</th>
+        <th><button type="button" data-ordem="publicadoEm">Publicado</button></th>
+        <th><button type="button" data-ordem="atualizadoEm">Data no site</button></th>
+        <th><button type="button" data-ordem="editadoEm">Editado no painel</button></th>
+      </tr></thead>
+      <tbody id="posts"></tbody>
+    </table>
+  </section>
+  <section class="editor oculto" id="editor">
+    <div class="editor-topo">
+      <button class="voltar" id="voltar" type="button">← Todos os posts</button>
+      <span class="info" id="editor-info"></span>
+      <label><button class="estrela" id="estrela-post" type="button" aria-pressed="false">☆</button> <span id="estrela-rotulo">Sem estrela</span></label>
+    </div>
+    <div id="form">
       <div class="campo"><label for="f-titulo">H1 (título na página)</label><input id="f-titulo"></div>
       <div class="campo"><label for="f-tituloSeo">Title (Google) <span id="c-tituloSeo"></span></label><input id="f-tituloSeo"></div>
       <div class="campo"><label for="f-descricao">Meta description (Google) <span id="c-descricao"></span></label><textarea id="f-descricao"></textarea></div>
@@ -178,7 +221,10 @@ button { cursor: pointer; }
       posts = j.posts;
       try { sessionStorage.setItem('painel-senha', senha); } catch (e) {}
       $('login').classList.add('oculto'); $('painel').classList.remove('oculto'); $('sair').classList.remove('oculto');
-      listar();
+      for (const c of [...new Set(posts.map((p) => p.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))) {
+        $('cat').append(Object.assign(document.createElement('option'), { value: c, textContent: c }));
+      }
+      rota();
     } catch (e) {
       $('erro-login').textContent = e.message;
       $('login').classList.remove('oculto');
@@ -193,51 +239,124 @@ button { cursor: pointer; }
   // "2026-12-29 14:05" → "29/12/2026 14:05"
   const fmtHora = (d) => d ? `${fmt(d.slice(0, 10))} ${d.slice(11)}` : '';
   let filtro = 'todos';
+  // Padrão: mais recentes primeiro, como no WordPress.
+  let ordem = { campo: 'publicadoEm', desc: true };
+  let ultimoAberto = null;
+  let rolagemDaLista = 0;
+
+  function comparar(a, b) {
+    const c = ordem.campo;
+    let r;
+    if (c === 'titulo') r = a.titulo.localeCompare(b.titulo, 'pt-BR');
+    else if (c === 'editadoEm' && !a.editadoEm !== !b.editadoEm) return a.editadoEm ? -1 : 1; // nunca editados ficam no fim
+    else r = String(a[c] || '').localeCompare(String(b[c] || ''));
+    if (!r) r = a.ordem - b.ordem; // mesmo dia: ordem de publicação
+    return ordem.desc ? -r : r;
+  }
+
   function listar() {
     const q = $('busca').value.trim().toLowerCase();
-    const marcados = posts.filter((p) => p.marcado).length;
-    $('contagem').textContent = `★ ${marcados} de ${posts.length} posts marcados`;
-    $('posts').innerHTML = '';
-    const visiveis = posts
-      .filter((p) => !q || (p.titulo + ' ' + p.slug).toLowerCase().includes(q))
-      .filter((p) => filtro === 'todos' || (filtro === 'marcados' ? p.marcado : !p.marcado));
-    for (const p of visiveis) {
+    const cat = $('cat').value;
+    const daCategoria = posts.filter((p) => !cat || p.categoria === cat);
+    const marcados = daCategoria.filter((p) => p.marcado).length;
+    // Filtros do topo, com contagem: Todos (103) | ★ Marcados (2) | Sem estrela (101)
+    $('filtro').innerHTML = '';
+    for (const [f, nome, n] of [['todos', 'Todos', daCategoria.length], ['marcados', '★ Marcados', marcados], ['faltam', 'Sem estrela', daCategoria.length - marcados]]) {
       const li = document.createElement('li');
-      const estrela = document.createElement('button');
-      estrela.type = 'button'; estrela.className = 'estrela';
-      estrela.textContent = p.marcado ? '★' : '☆';
-      estrela.setAttribute('aria-pressed', String(p.marcado));
-      estrela.title = p.marcado ? 'Tirar a estrela' : 'Marcar com estrela';
-      estrela.addEventListener('click', () => marcar(p, estrela));
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = p.titulo;
-      const s = document.createElement('small'); s.textContent = `/blog/${p.slug} · data no site ${fmt(p.atualizadoEm)}`;
-      b.append(s);
-      if (p.editadoEm) { const e = document.createElement('small'); e.className = 'painel-data'; e.textContent = `Editado no painel em ${fmtHora(p.editadoEm)}`; b.append(e); }
-      if (atual && atual.post.slug === p.slug) b.setAttribute('aria-current', 'true');
-      b.addEventListener('click', () => abrir(p.slug));
-      li.append(estrela, b); $('posts').append(li);
+      const b = Object.assign(document.createElement('button'), { type: 'button' });
+      b.setAttribute('aria-pressed', String(filtro === f));
+      b.append(nome + ' ', Object.assign(document.createElement('b'), { textContent: `(${n})` }));
+      b.addEventListener('click', () => { filtro = f; listar(); });
+      li.append(b); $('filtro').append(li);
     }
-    if (!visiveis.length) { const li = document.createElement('li'); li.innerHTML = '<small style="padding:12px 14px">Nenhum post aqui.</small>'; $('posts').append(li); }
+    document.querySelectorAll('.tabela th button[data-ordem]').forEach((b) => {
+      if (b.dataset.ordem === ordem.campo) b.dataset.seta = ordem.desc ? '↓' : '↑'; else delete b.dataset.seta;
+    });
+
+    const visiveis = daCategoria
+      .filter((p) => !q || (p.titulo + ' ' + p.slug).toLowerCase().includes(q))
+      .filter((p) => filtro === 'todos' || (filtro === 'marcados' ? p.marcado : !p.marcado))
+      .sort(comparar);
+    $('contagem').textContent = `${visiveis.length} ${visiveis.length === 1 ? 'post' : 'posts'}`;
+    $('posts').innerHTML = '';
+    const td = (classe, texto, rotulo) => { const c = document.createElement('td'); if (classe) c.className = classe; if (texto) c.textContent = texto; if (rotulo && texto) c.dataset.rotulo = rotulo; return c; };
+    for (const p of visiveis) {
+      const tr = document.createElement('tr');
+      if (p.slug === ultimoAberto) tr.className = 'ultimo';
+      const cEstrela = td('c-estrela');
+      cEstrela.append(botaoEstrela(p));
+      const cTitulo = td('');
+      const a = Object.assign(document.createElement('a'), { className: 'titulo-link', href: `#/editar/${p.slug}`, textContent: p.titulo });
+      const acoes = document.createElement('div'); acoes.className = 'acoes-linha';
+      acoes.append(
+        Object.assign(document.createElement('a'), { href: `#/editar/${p.slug}`, textContent: 'Editar' }), ' | ',
+        Object.assign(document.createElement('a'), { href: `${SITE}/blog/${p.slug}`, target: '_blank', rel: 'noopener', textContent: 'Ver no site' }),
+        Object.assign(document.createElement('span'), { className: 'slug', textContent: `/blog/${p.slug}` }),
+      );
+      cTitulo.append(a, acoes);
+      const cEditado = td('c-data editado', p.editadoEm ? fmtHora(p.editadoEm) : '', 'Editado no painel');
+      tr.append(cEstrela, cTitulo, td('c-cat', p.categoria, 'Categoria'), td('c-data', fmt(p.publicadoEm), 'Publicado'), td('c-data', fmt(p.atualizadoEm), 'Data no site'), cEditado);
+      $('posts').append(tr);
+    }
+    if (!visiveis.length) { const tr = document.createElement('tr'); tr.append(td('', 'Nenhum post encontrado.')); tr.firstChild.colSpan = 6; $('posts').append(tr); }
   }
   $('busca').addEventListener('input', listar);
-  $('filtro').addEventListener('click', (ev) => {
-    const b = ev.target.closest('button[data-f]'); if (!b) return;
-    filtro = b.dataset.f;
-    $('filtro').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('cat').addEventListener('change', listar);
+  document.querySelectorAll('.tabela th button[data-ordem]').forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.ordem;
+    ordem = ordem.campo === c ? { campo: c, desc: !ordem.desc } : { campo: c, desc: c !== 'titulo' };
     listar();
-  });
-  // A estrela só existe no painel: não muda nada no site nem a data do post.
+  }));
+
+  // ---------- Estrela (só no painel: não muda o site nem a data do post) ----------
+  function botaoEstrela(p) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'estrela' });
+    pintarEstrela(b, p);
+    b.addEventListener('click', () => marcar(p, b));
+    return b;
+  }
+  function pintarEstrela(b, p) {
+    b.textContent = p.marcado ? '★' : '☆';
+    b.setAttribute('aria-pressed', String(p.marcado));
+    b.title = p.marcado ? 'Tirar a estrela' : 'Marcar com estrela (post revisado)';
+  }
+  function estrelaDoEditor() {
+    const p = atual && posts.find((x) => x.slug === atual.post.slug); if (!p) return;
+    pintarEstrela($('estrela-post'), p);
+    $('estrela-rotulo').textContent = p.marcado ? 'Marcado como revisado' : 'Sem estrela';
+  }
+  $('estrela-post').addEventListener('click', () => { const p = atual && posts.find((x) => x.slug === atual.post.slug); if (p) marcar(p, $('estrela-post')); });
   async function marcar(p, botao) {
     botao.disabled = true;
     try {
       await api('marcar', { corpo: { slug: p.slug, marcado: !p.marcado } });
       p.marcado = !p.marcado;
-      listar();
-    } catch (e) { botao.disabled = false; alertaLista(e.message); }
+    } catch (e) {
+      if (!$('editor').classList.contains('oculto')) status(e.message, true); else { $('contagem').textContent = e.message; $('contagem').classList.add('erro'); }
+    }
+    botao.disabled = false;
+    if ($('editor').classList.contains('oculto')) listar(); else estrelaDoEditor();
   }
-  function alertaLista(msg) { $('contagem').textContent = msg; $('contagem').className = 'contagem erro'; setTimeout(() => { $('contagem').className = 'contagem'; listar(); }, 5000); }
+
+  // ---------- Navegação: #/editar/slug abre o editor; sem nada, a lista. O botão Voltar do navegador funciona. ----------
+  let ignorarHash = false;
+  const editorAberto = () => !$('editor').classList.contains('oculto');
+  function rota() {
+    if (ignorarHash) { ignorarHash = false; return; }
+    const m = location.hash.match(/^#\/editar\/([a-z0-9-]+)$/);
+    if (editorAberto() && atual && (!m || m[1] !== atual.post.slug) && mudou() && !confirmarSaida()) {
+      ignorarHash = true; location.hash = `#/editar/${atual.post.slug}`; return;
+    }
+    if (m) abrir(m[1]); else mostrarLista();
+  }
+  window.addEventListener('hashchange', rota);
+  $('voltar').addEventListener('click', () => { location.hash = '#/'; });
+  function mostrarLista() {
+    $('editor').classList.add('oculto'); $('acoes').classList.add('oculto'); $('tela-lista').classList.remove('oculto');
+    document.title = 'Posts · Painel do blog';
+    listar();
+    window.scrollTo(0, rolagemDaLista);
+  }
 
   // ---------- Editor ----------
   const PROTEGIDOS = [
@@ -317,7 +436,9 @@ button { cursor: pointer; }
   $('f-descricao').addEventListener('input', () => contador('descricao', 155));
 
   async function abrir(slug) {
-    if (atual && mudou() && !confirmarSaida()) return;
+    if (!$('tela-lista').classList.contains('oculto')) rolagemDaLista = window.scrollY;
+    $('tela-lista').classList.add('oculto'); $('editor').classList.remove('oculto'); $('acoes').classList.remove('oculto');
+    $('form').classList.add('oculto'); $('editor-info').textContent = '';
     status('Abrindo…');
     try {
       const j = await api('post', { slug });
@@ -327,10 +448,14 @@ button { cursor: pointer; }
       contador('tituloSeo', 60); contador('descricao', 155);
       montar(j.html);
       atual.base = { html: limpar(), titulo: j.post.titulo, tituloSeo: j.post.tituloSeo, descricao: j.post.descricao };
-      $('vazio').classList.add('oculto'); $('form').classList.remove('oculto'); $('acoes').classList.remove('oculto');
+      $('form').classList.remove('oculto');
       $('ver').href = `${SITE}/blog/${slug}`;
+      const p = posts.find((x) => x.slug === slug);
+      $('editor-info').textContent = `Publicado em ${fmt(j.post.publicadoEm)}${p && p.categoria ? ' · ' + p.categoria : ''}${p && p.editadoEm ? ' · editado no painel em ' + fmtHora(p.editadoEm) : ''}`;
+      ultimoAberto = slug; avisouSaida = false;
+      estrelaDoEditor();
+      document.title = `${j.post.titulo.slice(0, 50)} · Painel do blog`;
       status('');
-      listar();
       window.scrollTo(0, 0);
     } catch (e) { status(e.message, true); }
   }
@@ -339,9 +464,11 @@ button { cursor: pointer; }
   let avisouSaida = false;
   function confirmarSaida() {
     if (avisouSaida) { avisouSaida = false; return true; }
-    avisouSaida = true; status('Há alterações não salvas neste post. Clique de novo no outro post para descartá-las, ou em Atualizar para salvar.', true);
+    avisouSaida = true; status('Há alterações não salvas neste post. Clique em Atualizar para salvar, ou clique de novo em "← Todos os posts" para descartar.', true);
     return false;
   }
+  // Voltou a editar depois do aviso: o próximo "voltar" avisa de novo.
+  $('form').addEventListener('input', () => { avisouSaida = false; });
   window.addEventListener('beforeunload', (ev) => { if (mudou()) { ev.preventDefault(); ev.returnValue = ''; } });
 
   function status(msg, erro) { $('status').innerHTML = ''; const p = document.createElement('div'); p.textContent = msg; if (erro) p.className = 'erro'; $('status').append(p); }
@@ -375,7 +502,7 @@ button { cursor: pointer; }
       $('f-data').checked = false; $('data-atual').textContent = fmt(r.data);
       // Recarrega os sha para a próxima edição.
       const novo = await api('post', { slug }); atual.shaIndice = novo.shaIndice; atual.shaHtml = novo.shaHtml;
-      listar();
+      estrelaDoEditor();
       const e2 = etapa('Publicando no site (cerca de 1 a 2 minutos)…');
       const noAr = await esperarNoAr(slug, marcador, tituloSeo);
       if (!noAr) { e2.textContent = 'O site ainda não mostrou a versão nova. Confira em alguns minutos pelo botão "Ver no site".'; e2.className = 'erro'; $('salvar').disabled = false; return; }

@@ -14,7 +14,7 @@
 // painel/marcas.json guarda, por post, a estrela e quando foi editado pelo painel. É interno: não vai para o
 // site, e um commit que só muda esse arquivo não republica o site (ignoreCommand no vercel.json).
 import crypto from 'node:crypto';
-import { listarPosts, lerPost, trocarCampo, conferirHtml, hojeEmSaoPaulo, agoraEmSaoPaulo } from './_lib/posts-admin.js';
+import { listarPosts, lerPost, trocarCampo, conferirHtml, hojeEmSaoPaulo, agoraEmSaoPaulo, categoriasDosPosts } from './_lib/posts-admin.js';
 
 const REPO = 'rfreitasfernando-maker/draisabelabertoglio';
 const RAMO = 'main';
@@ -22,6 +22,7 @@ const SITE = 'https://www.draisabelabertoglio.com.br';
 const INDEXNOW_CHAVE = '97bbe9398e440ba7a2c91875126bce6e';
 const INDICE = 'src/blog/posts/index.js';
 const MARCAS = 'painel/marcas.json';
+const CATEGORIAS = 'src/blog/categorias.js';
 const caminhoDoPost = (slug) => `src/blog/posts/${slug}.html`;
 
 const gh = async (caminho, opcoes = {}) => {
@@ -105,14 +106,15 @@ export default async function handler(req, res) {
   const acao = req.query.acao;
   try {
     if (req.method === 'GET' && acao === 'posts') {
-      const [{ texto }, marcas] = await Promise.all([lerArquivo(INDICE), lerMarcas()]);
-      const posts = listarPosts(texto)
-        .map(({ slug, titulo, atualizadoEm, publicadoEm }) => ({
-          slug, titulo, atualizadoEm, publicadoEm,
-          marcado: !!marcas[slug]?.marcado,
-          editadoEm: marcas[slug]?.editadoEm || null,
-        }))
-        .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+      const [{ texto }, marcas, cats] = await Promise.all([lerArquivo(INDICE), lerMarcas(), lerArquivo(CATEGORIAS)]);
+      const categoria = categoriasDosPosts(cats.texto);
+      // `ordem`: posição no index.js, que está em ordem de publicação. Desempata posts do mesmo dia.
+      const posts = listarPosts(texto).map(({ slug, titulo, atualizadoEm, publicadoEm }, ordem) => ({
+        slug, titulo, atualizadoEm, publicadoEm, ordem,
+        categoria: categoria[slug] || '',
+        marcado: !!marcas[slug]?.marcado,
+        editadoEm: marcas[slug]?.editadoEm || null,
+      }));
       return res.status(200).json({ posts });
     }
 

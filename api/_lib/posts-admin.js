@@ -32,6 +32,15 @@ export function listarPosts(idx) {
   return [...idx.matchAll(/slug: '([a-z0-9-]+)',/g)].map((m) => lerPost(idx, m[1]));
 }
 
+/** Categoria de cada post, lida de src/blog/categorias.js: { slug do post: nome da categoria }. */
+export function categoriasDosPosts(arquivo) {
+  const mapa = {};
+  for (const m of arquivo.matchAll(/slug: '([^']+)',\s*nome: '((?:[^'\\]|\\.)*)'[\s\S]*?posts: \[([\s\S]*?)\]/g)) {
+    for (const p of m[3].matchAll(/'([a-z0-9-]+)'/g)) mapa[p[1]] = texto(m[2]);
+  }
+  return mapa;
+}
+
 /** Troca um campo existente do post. Textos longos de descrição ficam na linha de baixo, como no resto do arquivo. */
 export function trocarCampo(idx, slug, nome, valor) {
   if (!CAMPOS.includes(nome)) throw new Error(`campo não editável: ${nome}`);

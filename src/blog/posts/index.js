@@ -45,7 +45,7 @@ export const POSTS = [
     descricaoSocial:
       'O que a bioimpedância mede, como é o exame no InBody 380, como se preparar e como ler gordura, massa muscular e gordura visceral no laudo.',
     publicadoEm: '2026-10-08',
-    atualizadoEm: '2026-11-12',
+    atualizadoEm: '2026-12-29',
     capa: {
       largura: 1734,
       altura: 907,

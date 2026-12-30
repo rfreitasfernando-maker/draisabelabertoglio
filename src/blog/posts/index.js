@@ -75,7 +75,7 @@ export const POSTS = [
     descricaoSocial:
       'Mounjaro ou Ozempic: veja a diferença entre tirzepatida e semaglutida, o que mostrou o estudo que comparou as duas e como é feita a escolha.',
     publicadoEm: '2026-10-08',
-    atualizadoEm: '2026-11-12',
+    atualizadoEm: '2026-12-30',
     capa: {
       largura: 1734,
       altura: 907,

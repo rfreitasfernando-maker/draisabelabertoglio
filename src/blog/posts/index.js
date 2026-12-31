@@ -118,7 +118,7 @@ export const POSTS = [
     descricaoSocial:
       'Três tecnologias em um só equipamento para celulite, flacidez e gordura localizada, com uso complementar no lipedema. Sem cortes e sem agulhas.',
     publicadoEm: '2026-10-08',
-    atualizadoEm: '2026-11-11',
+    atualizadoEm: '2026-12-31',
     capa: {
       largura: 1734,
       altura: 907,

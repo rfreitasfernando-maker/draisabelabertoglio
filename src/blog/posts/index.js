@@ -96,7 +96,7 @@ export const POSTS = [
     descricaoSocial:
       'Quanto do peso perdido com tirzepatida é massa magra, por que isso importa e como proteína, treino de força e bioimpedância ajudam a preservar o músculo.',
     publicadoEm: '2026-10-08',
-    atualizadoEm: '2026-11-12',
+    atualizadoEm: '2026-12-31',
     capa: {
       largura: 1734,
       altura: 907,

@@ -174,7 +174,7 @@ export const POSTS = [
     descricaoSocial:
       'Gordura abdominal, fome de doce e dificuldade para emagrecer: como reconhecer a resistência à insulina, entender o HOMA-IR e tratar.',
     publicadoEm: '2026-10-18',
-    atualizadoEm: '2026-11-09',
+    atualizadoEm: '2027-01-01',
     capa: {
       largura: 1734,
       altura: 907,

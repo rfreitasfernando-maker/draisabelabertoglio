@@ -146,7 +146,7 @@ export const POSTS = [
     descricaoSocial:
       'Resistência à insulina, tireoide, sono, medicamentos, perda de músculo e adaptação metabólica: o que pode travar o emagrecimento e como investigar.',
     publicadoEm: '2026-10-18',
-    atualizadoEm: '2026-11-06',
+    atualizadoEm: '2027-01-01',
     capa: {
       largura: 1731,
       altura: 909,
